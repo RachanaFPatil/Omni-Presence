@@ -1,0 +1,167 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+}
+
+.loading-screen {
+  width: 100%;
+  height: 100vh;
+  background-color: #FDFAF6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.loading-screen.show-logo,
+.loading-screen.shutter-close {
+  background-color: #0C0C0C;
+}
+
+.phrase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: clamp(24px, 4.2vw, 62px);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  color: #0C0C0C;
+  position: relative;
+  z-index: 2;
+}
+
+.phrase span {
+  display: inline-block;
+}
+
+.brand-logo {
+  position: absolute;
+  width: min(28vw, 250px);
+  max-height: 35vh;
+  object-fit: contain;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.5s ease;
+  z-index: 2;
+}
+
+.loading-screen.show-logo .brand-logo,
+.loading-screen.shutter-close .brand-logo {
+  opacity: 1;
+}
+
+.shutter-panel {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: #FDFAF6;
+  z-index: 5;
+}
+
+.shutter-top {
+  top: 0;
+}
+
+.shutter-bottom {
+  bottom: 0;
+}
+
+
+.intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+}
+
+.loading-screen.video {
+  background-color: #0C0C0C;
+}
+
+.loading-screen.video .intro-video {
+  opacity: 1;
+}
+
+.loading-screen.video .phrase,
+.loading-screen.video .brand-logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* Intro slideshow video */
+.intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 0;
+}
+
+.loading-screen.video .intro-video {
+  opacity: 1;
+}
+
+/* Hide the intro elements once the video starts */
+.loading-screen.video .phrase,
+.loading-screen.video .brand-logo {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Home page */
+.home-page {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 10;
+  background: #FDFAF6;
+}
+
+.home-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 2;
+  pointer-events: none;
+}
